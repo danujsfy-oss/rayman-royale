@@ -3,9 +3,9 @@
 <style>
 :root{color-scheme:dark;--bg:#10152b;--panel:#1d2945;--line:#36496a;--muted:#b9c9e2;--gold:#ffdb78;--blue:#8ebeff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#364165 0,var(--bg) 62%);color:#f5f8ff;font:16px/1.5 system-ui,sans-serif}main{max-width:660px;margin:auto;padding:26px 16px 40px}header{margin-bottom:20px}h1{font-size:30px;line-height:1.13;margin:7px 0}h2{font-size:19px;margin:0 0 10px}.badge{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800}.muted,small{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}label{display:block;font-weight:650;margin-bottom:7px}input,button{font:inherit}input[type=password],input[type=text],input[type=file],input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#121b31;color:white;min-height:48px}input[type=file]{font-size:14px}button{border:0;border-radius:12px;min-height:48px;padding:10px 15px;background:#34496d;color:white;font-weight:750;cursor:pointer}button:disabled{opacity:.45;cursor:default}.primary{background:var(--gold);color:#30220b;width:100%;margin-top:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.row>*{flex:1}a{color:var(--blue)}.status{overflow-wrap:anywhere;white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:#111b2e;min-height:46px;color:#d9e7ff}.good{color:#a5f2bf}.bad{color:#ffc1bd}ul{padding-left:22px}li{margin:5px 0}p{margin:9px 0}.filelist{font-size:14px;overflow-wrap:anywhere}.check{display:flex;gap:9px;font-size:14px;align-items:flex-start;font-weight:500}.check input{width:20px;height:20px;flex-shrink:0}.foot{font-size:13px;color:var(--muted)}
 </style></head><body><main>
-<header><div class="badge">👑 RAYMAN ROYALE · OWNER TOOLS</div><h1>Админ-панель <small style="font-size:.55em;color:#ffdb78">2.3.0</small></h1><p class="muted">Один архив → одна публикация. Игроки сохраняют прежнюю ссылку. Включает отдельный офлайн-профиль для тестирования.</p><a href="./index.html" rel="noopener">← Вернуться в игру</a></header>
-<section class="panel"><h2>1. Доступ владельца</h2><p class="muted">Репозиторий: danujsfy-oss/rayman-royale · main</p><label for="token">Ключ GitHub (fine-grained token · только этот репозиторий)</label><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…"><div class="row"><button id="verify" type="button">Проверить доступ</button><button id="clear" type="button">Очистить ключ</button></div><p class="foot">Ключ вводится только для этой сессии, не записывается в файлы, Firebase или хранилище браузера. Не отправляй его никому. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать ограниченный ключ в GitHub ↗</a></p><div id="auth" class="status" role="status">Доступ не проверен.</div></section>
-<section class="panel"><h2>Проверка устройства</h2><p class="foot">Подтверди владельца GitHub, затем используй Face ID, Touch ID, Windows Hello или другой встроенный способ разблокировки. Ключ доступа может синхронизироваться между твоими устройствами. Это дополнительная локальная проверка, не серверная блокировка.</p><div class="row"><button id="bindDevice" disabled>Подключить устройство</button><button id="checkDevice" disabled>Подтвердить устройство</button></div><p id="deviceStatus" class="status" role="status">Устройство не подтверждено.</p></section>
+<header><div class="badge">👑 RAYMAN ROYALE · OWNER TOOLS</div><h1>Админ-панель <small style="font-size:.55em;color:#ffdb78">2.3.1</small></h1><p class="muted">Один архив → одна публикация. Игроки сохраняют прежнюю ссылку. Включает отдельный офлайн-профиль для тестирования.</p><a href="./index.html" rel="noopener">← Вернуться в игру</a></header>
+<section class="panel"><h2>1. Доступ владельца</h2><p class="muted">Репозиторий: danujsfy-oss/rayman-royale · main</p><label for="token">Ключ GitHub (fine-grained token · только этот репозиторий)</label><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…"><div class="row"><button id="verify" type="button">Проверить доступ</button><button id="clear" type="button">Заблокировать сеанс</button></div><p class="foot">Ключ не записывается в файлы или Firebase. При включённом запоминании сохраняется только зашифрованная копия, если устройство поддерживает WebAuthn PRF. Не отправляй его никому. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать ограниченный ключ в GitHub ↗</a></p><div id="auth" class="status" role="status">Доступ не проверен.</div></section>
+<section class="panel"><h2>Проверка устройства</h2><p class="foot">Подтверди владельца GitHub, затем используй Face ID, Touch ID, Windows Hello или другой встроенный способ разблокировки. Ключ доступа может синхронизироваться между твоими устройствами. Это дополнительная локальная проверка, не серверная блокировка.</p><div class="row"><button id="bindDevice" disabled>Подключить устройство</button><button id="checkDevice" disabled>Подтвердить устройство</button></div><p id="deviceStatus" class="status" role="status">Устройство не подтверждено.</p><label class="check"><input type="checkbox" id="rememberOwner" checked>Запомнить доступ: зашифровать ключ GitHub с помощью ключа устройства (если поддерживается браузером).</label><div class="row"><button id="unlockSaved" type="button" disabled>Открыть через Face ID / PIN</button><button id="recoverOwner" type="button" disabled>Перепривязать устройство</button></div><p id="rememberStatus" class="status" role="status">Проверяем сохранённый доступ…</p><p class="foot">Для восстановления введи действующий ключ GitHub и подтверди владельца, затем нажми «Перепривязать устройство». При утрате ключа отзови его в GitHub и создай новый. Сохранённый ключ не заменяет проверку GitHub.</p></section>
 <section class="panel"><h2>Игровой тестовый профиль</h2><p class="foot">Изолированный офлайн-профиль администратора. Эти ресурсы не попадают в реальные аккаунты или онлайн-матчи.</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label>Монеты<input id="testCoins" type="number" min="0" max="1000000" value="100000"></label><label>Гемы<input id="testGems" type="number" min="0" max="1000000" value="10000"></label><label>Кубки<input id="testCups" type="number" min="0" max="1000000" value="10000"></label><label>Уровень всех карт<input id="testLevel" type="number" min="1" max="7" value="7"></label></div><p class="foot">Все 18 карт будут доступны. Арены открываются по выставленным кубкам. Закрой другие вкладки тестовой игры перед применением.</p><button id="testLaunch" class="primary" disabled>Сохранить и запустить тестовую игру</button><p id="testStatus" role="status" class="status">Подтверди владельца и устройство.</p></section><section class="panel"><h2>2. Пакет обновления</h2><label for="files">ZIP из чата или отдельные файлы</label><input id="files" type="file" multiple accept=".zip,.html,.js,.webmanifest,.png"><p class="foot">Обязательные файлы: index.html и sw.js. Иконки и manifest — по необходимости. Лишние файлы, включая правила Firebase, не публикуются.</p><div id="package" class="status" role="status">Пакет не выбран.</div><ul id="filelist" class="filelist"></ul><label for="note">Название выпуска (необязательно)</label><input id="note" type="text" maxlength="100" placeholder="Например: Новые арены"><p class="foot">Файлы не исполняются в терминале. Загружай только проверенные сборки своей игры.</p></section>
 <section class="panel"><h2>3. Выпуск</h2><label class="check"><input type="checkbox" id="confirm">Я проверил список файлов и хочу заменить опубликованную игру.</label><button id="publish" class="primary" disabled>Опубликовать обновление</button><div class="row"><a href="https://github.com/danujsfy-oss/rayman-royale/actions" target="_blank" rel="noopener noreferrer">Статус GitHub Pages ↗</a><a href="https://github.com/danujsfy-oss/rayman-royale/commits/main/" target="_blank" rel="noopener noreferrer">История версий ↗</a></div><p id="result" class="status" role="status">Здесь появится результат.</p><a id="commitLink" hidden target="_blank" rel="noopener noreferrer">Открыть созданный коммит ↗</a></section>
 <p class="foot">Терминал меняет только файлы игры в GitHub, не данные игроков. Сам admin.html не заменяется через ZIP. Загружай только проверенные архивы. Ключ не вставляй в чат и не сохраняй в игре. Публикация Pages выполняется отдельно. Изменения правил Firebase по-прежнему требуют Firebase Console.</p></main>
@@ -64,26 +64,64 @@ function checkClient(response,challenge,type){
  const expected=to64(challenge).replaceAll('=','').replaceAll('+','-').replaceAll('/','_');
  if(d.type!==type||d.origin!==location.origin||d.challenge!==expected||d.crossOrigin===true)throw Error('Проверка ответа устройства не прошла.');
 }
-async function enrollDevice(){
- checkPlatform();const challenge=random32();
- const c=await navigator.credentials.create({publicKey:{challenge,rp:{name:'Rayman Royale Owner'},user:{id:random32(),name:OWNER,displayName:'Rayman Royale Owner'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},attestation:'none',timeout:60000}});
- if(!c)throw Error('Устройство не зарегистрировано.');
- checkClient(c.response,challenge,'webauthn.create');
- localStorage.setItem(deviceKey,JSON.stringify({id:to64(c.rawId)}));
- return true;
-}
-async function confirmDevice(){
- checkPlatform();const record=deviceRecord();if(!record?.id)throw Error('Сначала подключи устройство.');
- const challenge=random32(),c=await navigator.credentials.get({publicKey:{challenge,allowCredentials:[{type:'public-key',id:from64(record.id),transports:['internal']}],userVerification:'required',timeout:60000}});
+
+const aadOwner=new TextEncoder().encode('RR owner vault v1|'+OWNER+'/'+REPO);
+async function getAssertion(record,salt){
+ checkPlatform();if(!record?.id)throw Error('Сначала подключи устройство.');
+ const challenge=random32(),opts={challenge,allowCredentials:[{type:'public-key',id:from64(record.id),transports:['internal']}],userVerification:'required',timeout:60000};
+ if(salt)opts.extensions={prf:{eval:{first:salt}}};
+ const c=await navigator.credentials.get({publicKey:opts});
  if(!c||to64(c.rawId)!==record.id)throw Error('Ключ устройства не совпадает.');
  checkClient(c.response,challenge,'webauthn.get');
  const data=new Uint8Array(c.response.authenticatorData);
  if(data.length<37||!(data[32]&4))throw Error('Нет подтверждения пользователя.');
+ return c.getClientExtensionResults()?.prf?.results?.first||null;
+}
+async function enrollDevice(){
+ checkPlatform();const challenge=random32(),salt=random32();
+ const c=await navigator.credentials.create({publicKey:{challenge,rp:{name:'Rayman Royale Owner'},user:{id:random32(),name:OWNER,displayName:'Rayman Royale Owner'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},attestation:'none',timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+ if(!c)throw Error('Устройство не зарегистрировано.');
+ checkClient(c.response,challenge,'webauthn.create');
+ const record={id:to64(c.rawId)};
+ const secret=c.getClientExtensionResults()?.prf?.results?.first||null;
+ return {record,salt,secret};
+}
+async function confirmDevice(){await getAssertion(deviceRecord(),null);return true;}
+async function encryptOwner(record,salt,secret,t){
+ if(!secret)return false;
+ const k=await crypto.subtle.importKey('raw',secret,{name:'AES-GCM'},false,['encrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aadOwner},k,new TextEncoder().encode(t));
+ record.vault={salt:to64(salt),iv:to64(iv),cipher:to64(cipher)};
  return true;
 }
-async function deviceAction(enroll){if(!verified||!key||busy)return;busy=true;deviceOK=false;refresh();try{if(enroll)await enrollDevice();else await confirmDevice();await authorize(key);deviceOK=true;status('deviceStatus','Проверка устройства выполнена.','good')}catch(e){status('deviceStatus',e.message||'Проверка отменена.','bad')}finally{busy=false;refresh()}}
+function savedMessage(){
+ const r=deviceRecord();
+ status('rememberStatus',r?.vault?'Доступ запомнен в этом браузере. Открой через Face ID / PIN.':r?.id?'Устройство запомнено, но ключ GitHub не сохранён.':'Первая активация: введи ключ GitHub и подключи устройство.',r?.vault?'good':'');
+}
+const baseDeviceUI=deviceUI;
+deviceUI=function(){baseDeviceUI();const r=deviceRecord();$('unlockSaved').disabled=busy||!r?.vault||deviceOK;$('recoverOwner').disabled=busy||!verified||!key;$('rememberOwner').disabled=busy;};
+async function deviceAction(enroll){if(!verified||!key||busy)return;busy=true;deviceOK=false;refresh();try{
+ let record,salt,secret;
+ if(enroll){({record,salt,secret}=await enrollDevice());if($('rememberOwner').checked&&!secret)secret=await getAssertion(record,salt);}
+ else {record=deviceRecord();salt=random32();secret=await getAssertion(record,$('rememberOwner').checked?salt:null);}
+ await authorize(key);
+ if($('rememberOwner').checked){if(!await encryptOwner(record,salt,secret,key)){delete record.vault;status('deviceStatus','Устройство подтверждено. Этот браузер не поддерживает сохранение ключа через PRF.','good');}else status('deviceStatus','Устройство подтверждено, ключ зашифрован.','good');}
+ else {delete record.vault;status('deviceStatus','Устройство подтверждено, ключ не сохранён.','good');}
+ localStorage.setItem(deviceKey,JSON.stringify(record));deviceOK=true;savedMessage();
+ }catch(e){status('deviceStatus',e.message||'Проверка отменена.','bad')}finally{busy=false;refresh()}}
 $('bindDevice').onclick=()=>deviceAction(true);
 $('checkDevice').onclick=()=>deviceAction(false);
+$('recoverOwner').onclick=()=>{if(confirm('Заменить сохранённую привязку этого браузера?'))deviceAction(true)};
+$('unlockSaved').onclick=async()=>{if(busy)return;busy=true;deviceOK=false;verified=false;key='';refresh();try{
+ const r=deviceRecord(),v=r?.vault;if(!v)throw Error('Сохранённый ключ отсутствует.');
+ const secret=await getAssertion(r,from64(v.salt));if(!secret)throw Error('Браузер не вернул ключ расшифрования. Введи действующий ключ GitHub и перепривяжи устройство.');
+ const k=await crypto.subtle.importKey('raw',secret,{name:'AES-GCM'},false,['decrypt']);
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(v.iv),additionalData:aadOwner},k,from64(v.cipher));
+ const t=new TextDecoder().decode(clear);const name=await authorize(t);
+ key=t;verified=true;deviceOK=true;status('auth','Владелец подтверждён: '+name,'good');status('deviceStatus','Доступ открыт через сохранённый ключ устройства.','good');
+ }catch(e){lock();status('deviceStatus',e.message||'Восстанови доступ через GitHub.','bad')}finally{busy=false;refresh()}};
+savedMessage();
 function testNumber(id,min,max){const n=Number($(id).value);if(!Number.isSafeInteger(n)||n<min||n>max)throw Error('Проверь значение: '+id);return n}
 $('testLaunch').onclick=async()=>{if(!verified||!key||!deviceOK||busy)return;busy=true;refresh();try{
  await confirmDevice();await authorize(key);
