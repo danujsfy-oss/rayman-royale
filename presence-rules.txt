@@ -1,0 +1,22 @@
+// Add ONLY this match block inside match /databases/{database}/documents.
+// Keep all existing rules. Publish in Firebase Console > Firestore Database > Rules.
+match /presence/{uid} {
+  function rrPresenceMember(id) {
+    return exists(/databases/$(database)/documents/members/$(id));
+  }
+  function rrPresenceAccepted(a, b) {
+    let edge = /databases/$(database)/documents/friendRequests/$(a + '_' + b);
+    return exists(edge) && get(edge).data.status == 'accepted';
+  }
+  allow get: if request.auth != null &&
+    rrPresenceMember(request.auth.uid) && rrPresenceMember(uid) &&
+    (request.auth.uid == uid ||
+     rrPresenceAccepted(request.auth.uid, uid) ||
+     rrPresenceAccepted(uid, request.auth.uid));
+  allow create, update: if request.auth != null &&
+    request.auth.uid == uid && rrPresenceMember(uid) &&
+    request.resource.data.keys().hasOnly(['at']) &&
+    request.resource.data.keys().hasAll(['at']) &&
+    request.resource.data.at == request.time;
+  allow list, delete: if false;
+}
