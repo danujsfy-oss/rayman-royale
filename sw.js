@@ -1,4 +1,4 @@
-const VERSION='2.7.1';
+const VERSION='2.8.0';
 const PREFIX='rayman-royale-web-';
 const CACHE=PREFIX+VERSION;
 const BASE=new URL('./',self.registration.scope);
